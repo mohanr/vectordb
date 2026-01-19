@@ -1,0 +1,44 @@
+(executable
+ (public_name vectordb)
+ (name main)
+ ; ctypes backward compatibility shims warn sometimes; suppress them
+ (flags (:standard -w -9-27))
+ (libraries ctypes ctypes-foreign )
+ (ctypes
+  (external_library_name libvector)
+  (build_flags_resolver
+   ; Change the -I to point to the directory containing your header files,
+   ; which you need for the ctypes struct definitions
+   (vendored
+    (c_flags :standard -Wall -Werror -I../libvector)
+    (c_library_flags :standard -Wall -Werror )))
+  (headers
+   (include "simd_distance.h" "simd_ops.h"))
+  (type_description
+   (instance Types)
+   (functor Type_description))
+  (function_description
+   ; Set this to sequential if the library is not thread-safe
+   (concurrency unlocked)
+   (instance Functions)
+   (functor Function_description))
+  (generated_types Types_generated)
+  (generated_entry_point C))
+ (foreign_archives vectordb))
+
+
+(data_only_dirs libvector)
+
+(rule
+ (deps
+  (source_tree ../libvector))
+ (targets libvectordb.a dllvectordb.so)
+ (action
+  (no-infer
+   (progn
+    (chdir
+     ../libvector
+     (run make))
+    (copy ../libvector/libvectordb.a libvectordb.a)
+    (copy ../libvector/dllvectordb.so dllvectordb.so)
+    ))))
