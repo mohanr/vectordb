@@ -1,2 +1,10 @@
+(include_subdirs unqualified)
+(env
+ (dev
+  (flags (:standard -warn-error -8-11-69-37-34-33-27-32-26-66))
+ ))
 (library
- (name vectordb))
+ (name linalg)
+ (preprocess (pps ppx_deriving.show ppx_bin_prot))
+ (libraries  bin_prot bigstring hex fmt timedesc checkseum base containers batteries
+            logs logs.fmt  eio_main ))

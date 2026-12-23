@@ -1,7 +1,9 @@
 CC = /opt/homebrew/opt/llvm/bin/clang
+CFLAGS = -O3 -mcpu=apple-m4 -fno-vectorize
+LDFLAGS = -framework AccelerateCC = /opt/homebrew/opt/llvm/bin/clang
 # CFLAGS = -O3 -march=armv9-a+sme -mcpu=apple-m4 -framework Accelerate
 
-CFLAGS = -O3 -march=armv9-a  -mcpu=apple-m4 -framework Accelerate
+# CFLAGS = -O3 -march=armv9-a  -mcpu=apple-m4 -framework Accelerate
 
 all: libvectordb.a dllvectordb.so
 
