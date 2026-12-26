@@ -5,6 +5,9 @@
  ))
 (library
  (name linalg)
- (preprocess (pps ppx_deriving.show ppx_bin_prot))
- (libraries  bin_prot bigstring hex fmt timedesc checkseum base containers batteries
+ (wrapped false)
+ (preprocess (pps ppx_bin_prot ppx_deriving.show ppx_sexp_conv ppx_compare))
+ (libraries  bin_prot
+             bigstring
+             hex fmt timedesc checkseum base containers batteries
             logs logs.fmt  eio_main ))

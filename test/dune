@@ -3,4 +3,4 @@
  (libraries fmt linalg)
  (inline_tests)
  (preprocess (pps ppx_bin_prot ppx_deriving.show ppx_inline_test ppx_assert ppx_expect))
- (modules test_vectordb))
+ (modules test_vectordb test_heap))
